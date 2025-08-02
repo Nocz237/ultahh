@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ultah Dilaa</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@300;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f1d9e6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 360px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: #fdf7f0;
+      position: relative;
+      animation: fadeIn 1s ease, slideUp 0.8s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #b78a50;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: #555;
+    }
+
+    .big-number {
+      font-size: 5rem;
+      font-weight: bold;
+      color: #b78a50;
+    }
+
+    .button {
+      background: #b78a50;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 25px;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .button:hover {
+      background: #a1753c;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem 0;
+      background: #f8f4ec;
+      font-size: 0.75rem;
+      color: #a78c67;
+    }
+
+    .footer-nav span {
+      cursor: pointer;
+    }
+
+    .footer-nav span.active {
+      color: #e28d8d;
+      font-weight: bold;
+    }
+
+    .music-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #b78a50;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); }
+      to { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <button class="music-btn" onclick="toggleMusic()">🔊 Music</button>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <div class="page-content">
+      <h1>Fadila Angriani</h1>
+      <h2>19th Birthday</h2>
+      <p>Sunday<br>03 - 08 - 2025</p>
+      <p style="margin-top:1rem;">Untuk Dilaa,</p>
+      <p style="font-weight:bold;">Semoga Hari Ini Indah Seperti Senyumanmu ☺️</p>
+      <button class="button" onclick="startMusicAndGoToPage(2)">Open</button>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <div class="page-content">
+      <h2 style="letter-spacing: 1px;">FADILA ANGRIANI</h2>
+      <div class="big-number">19</div>
+      <p style="font-weight: bold; margin: 1rem 0 0.5rem;">BIRTHDAY</p>
+      <p>Sunday<br>03 - 08 - 2025</p>
+      <div class="footer-nav">
+        <span class="active">Birthday</span>
+        <span onclick="goToPage(3)">Ucapan</span>
+        <span onclick="goToPage(4)">Hadiah</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <div class="page-content">
+      <h1 style="font-size:2rem;">Dilaa<br>Birthday</h1>
+      <p style="margin-top: 1rem;">Ucapan Dari Yun Untuk Dilaa</p>
+      <div id="typewriter-text" style="margin-top: 1rem; line-height: 1.7; text-align: center; white-space: pre-line; padding: 0 10px;"></div>
+      <div class="footer-nav">
+        <span onclick="goToPage(2)">Birthday</span>
+        <span class="active">Ucapan</span>
+        <span onclick="goToPage(4)">Hadiah</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <div class="page-content">
+      <h1 style="font-size:2rem; color:#b78a50;">🎁 Hadiah</h1>
+      <p style="margin-top: 1rem;">Ada Hadiah Nih Buat dilaa semogaa dilaa sukaa hehee</p>
+      <a href="https://drive.google.com/drive/folders/1ml1dRx9R0eTmm0Eda7eZsd9xt1xOv7qc?usp=drive_link" target="_blank" class="button" style="display:inline-block; margin-top: 1rem;">Hadiah 1</a>
+      <a href="https://nocz237.github.io/flower/" target="_blank" class="button" style="display:inline-block; margin-top: 1rem;">Hadiah 2</a>
+      <a href="https://nocz237.github.io/kadooo/" target="_blank" class="button" style="display:inline-block; margin-top: 1rem;">Hadiah 3</a>
+      <div class="footer-nav">
+        <span onclick="goToPage(2)">Birthday</span>
+        <span onclick="goToPage(3)">Ucapan</span>
+        <span class="active">Hadiah</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Audio Musik -->
+<audio id="birthdayMusic" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Audio Efek Pop -->
+<audio id="popSound">
+  <source src="https://www.soundjay.com/button/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Canvas untuk Confetti -->
+<canvas id="confetti-canvas" style="position:fixed; top:0; left:0; pointer-events:none; width:100%; height:100%; z-index:999;"></canvas>
+
+<!-- Confetti JS -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+  function goToPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.getElementById('page' + pageNumber).classList.add('active');
+
+    if (pageNumber === 2) {
+      fireConfetti();
+    }
+
+    if (pageNumber === 3) {
+      const element = document.getElementById("typewriter-text");
+      element.innerHTML = "";
+      typingIndex = 0;
+      setTimeout(typeText, 500);
+    }
+  }
+
+  const music = document.getElementById("birthdayMusic");
+  const popSound = document.getElementById("popSound");
+  let isPlaying = true;
+
+  function startMusicAndGoToPage(pageNumber) {
+    music.play().catch(() => {
+      console.log("Musik tidak bisa diputar otomatis.");
+    });
+    isPlaying = true;
+    document.querySelector(".music-btn").innerHTML = "🔊 Music";
+    goToPage(pageNumber);
+  }
+
+  function toggleMusic() {
+    const button = document.querySelector(".music-btn");
+
+    if (isPlaying) {
+      music.pause();
+      isPlaying = false;
+      button.innerHTML = "🔇 Music";
+    } else {
+      music.play();
+      isPlaying = true;
+      button.innerHTML = "🔊 Music";
+    }
+  }
+
+  function fireConfetti() {
+    popSound.currentTime = 0;
+    popSound.play();
+
+    const duration = 2000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0 }
+      });
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 60,
+        origin: { x: 1 }
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    })();
+  }
+
+  const typewriterText = `Selamat ulang tahun Dilaa
+
+Semoga Allah selalu melimpahkan keberkahan dalam setiap langkah dilaa. Semoga dilaa panjang umur, selalu diberikan kesehatan, rezeki yang halal dan cukup, kebahagiaan yang tulus, semoga segala impian dan harapan dilaa termasuk dalam kuliah, karier, dan kehidupan dipermudah dan diberi hasil yang indah pada waktunya.
+
+Aku tau dilaa sering marasa lelah dan kadang merasa berat menghadapi tugas dan tanggung jawab yang terus datang tanpa henti. Tapi aku juga tahu, dilaa kuat. Dilaa punya hati yang besar, niat yang tulus, dan semangat yang tak mudah padam. Jangan lupa bahwa usaha kecil yang dilaa lakukan hari ini bisa jadi pijakan besar di masa depan dilaa.
+
+Terus semangat yaaah dilaa kuliahnya, jangan menyerah walau kadang dunia seakan tak berpihak. Dilaa bukan hanya berjalan untuk menyelesaikan kuliah, tapi dilaa sedang membangun masa depan dilaa sendiri dan itu luar biasa.
+
+Dilaa nggak sendiri kok, banyak orang yang sayang dan percaya pada dilaa, termasuk aku. Jadi, tersenyumlah. Dunia akan selalu lebih indah saat dilaa tersenyum bahagia.
+
+Sekali lagi, selamat ulang tahun Dilaa. Tetap jadi diri yang kuat, baik, dan bersinar. 🌻✨`;
+
+  let typingIndex = 0;
+  let typingSpeed = 30;
+
+  function typeText() {
+    const element = document.getElementById("typewriter-text");
+    if (typingIndex < typewriterText.length) {
+      element.innerHTML += typewriterText.charAt(typingIndex);
+      typingIndex++;
+      setTimeout(typeText, typingSpeed);
+    }
+  }
+</script>
+
+</body>
+</html>
